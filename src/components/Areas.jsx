@@ -3,13 +3,13 @@ import { areas, directionsFrom, mapLink, site, telLink, waLink } from '../data/s
 import { setCookieChoice, useCookieChoice } from '../lib/cookies.js';
 import { Section } from './ui.jsx';
 
-export default function Areas() {
+export default function Areas({ tone, eyebrow }) {
   const [area, setArea] = useState(null);
   const dialog = useRef(null);
   const allowed = useCookieChoice() === 'all';
   const open = (a) => { setArea(a); dialog.current.showModal(); };
   return (
-    <Section title={`How far are you from ${site.area}?`} intro="Choose your area for directions. Times are for a clear road.">
+    <Section eyebrow={eyebrow} title={`How far are you from ${site.area}?`} intro="Choose your area for directions. Times are for a clear road." tone={tone}>
       <div className="areas">
         {Object.entries(areas).map(([region, list]) => (
           <div key={region}><h3>{region}</h3>

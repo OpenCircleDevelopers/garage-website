@@ -1,10 +1,11 @@
 // Shared by all 66 articles. Replace the sample sections by adding "sections" to a post.
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
+import { site } from '../data/site.js';
 import { posts } from '../data/posts.js';
 import { serviceBySlug } from '../data/services.js';
 import { generalFaqs } from '../data/content.js';
-import { Actions, Faq, PriceTable, Section, Seo } from '../components/ui.jsx';
+import { Actions, Faq, PostCard, PriceTable, Section, Seo } from '../components/ui.jsx';
 
 const checklist = ['Write down when it happens', 'Take a photo of any warning light', 'Check when the car was last serviced', 'Note the mileage'];
 const sample = [
@@ -35,8 +36,13 @@ export default function ArticlePage({ post }) {
           <p>Ready to book? See <Link to={service.path}>{service.name}</Link>.</p>
           <Actions waText={`Hello, I read your guide "${post.title}" and have a question.`} />
         </section>
+        <section className="author-box">
+          <h2>Written by</h2>
+          <p><b>{site.name} workshop team</b></p>
+          <p>Our technicians write these guides from the repairs they see every day in {site.area}.</p>
+        </section>
       </article>
-      <Section title="Keep reading" tone="tint"><ul className="posts">{related.map((p) => <li key={p.slug}><Link to={p.path}>{p.title}</Link><span>{p.category}</span></li>)}</ul></Section>
+      <Section title="Keep reading" tone="tint"><div className="post-cards">{related.map((p) => <PostCard key={p.slug} post={p} />)}</div></Section>
       <Section title="Common questions"><Faq items={generalFaqs} /></Section>
     </>
   );

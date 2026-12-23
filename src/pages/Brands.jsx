@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { brands, groups } from '../data/brands.js';
 import { generalFaqs } from '../data/content.js';
 import Enquiry from '../components/Enquiry.jsx';
-import { Faq, PageHead, Section, Seo, Steps } from '../components/ui.jsx';
+import { Faq, PageHead, Picture, Section, Seo, Steps } from '../components/ui.jsx';
 
 export default function Brands() {
   const [query, setQuery] = useState('');
@@ -16,7 +16,8 @@ export default function Brands() {
   return (
     <>
       <Seo title="Car brands we repair" description={`Repair and servicing for ${brands.length} car brands.`} />
-      <PageHead title="Brands" intro={`We work on ${brands.length} makes. Find yours to see models, services and guide prices.`} />
+      <PageHead title="Brands" intro={`We work on ${brands.length} makes. Find yours to see models, services and guide prices.`}
+        media={<Picture ratio="4 / 3" caption="Several brands of car on lifts in the workshop" />} />
       <Section>
         <label className="search">Search brands<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Toyota" /></label>
         <div className="tabs" role="group" aria-label="Filter by region">

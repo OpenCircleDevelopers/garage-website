@@ -26,7 +26,7 @@ export default function Enquiry({ car = '', service = '' }) {
     } catch { setStatus('failed'); }
   }
   return (
-    <Section title="Send an enquiry" id="enquiry" tone="tint" intro="Tell us about the car and what you noticed. We reply with the next step.">
+    <Section eyebrow="Get in touch" title="Send an enquiry" id="enquiry" tone="dark" intro="Tell us about the car and what you noticed. We reply with the next step.">
       <div className="enquiry">
         <form onSubmit={submit}>
           <div className="fields">

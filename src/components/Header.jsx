@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { site, telLink, waLink } from '../data/site.js';
 import { serviceBySlug, serviceMenu } from '../data/services.js';
-import { groups } from '../data/brands.js';
+import { brands, groups } from '../data/brands.js';
 
 function ServicesPanel() {
   return (
@@ -10,9 +10,18 @@ function ServicesPanel() {
       {Object.entries(serviceMenu).map(([title, slugs]) => (
         <div key={title}>
           <h2>{title}</h2>
-          <ul>{slugs.map((s) => <li key={s}><Link to={serviceBySlug[s].path}>{serviceBySlug[s].name}</Link></li>)}</ul>
+          <ul>{slugs.map((s) => {
+            const service = serviceBySlug[s];
+            return <li key={s}><Link to={service.path}>{service.name}</Link><small>{service.summary}</small></li>;
+          })}</ul>
         </div>
       ))}
+      <div className="menu-promo">
+        <p className="menu-promo-eyebrow">Not sure what it needs?</p>
+        <h2>Tell us what the car is doing</h2>
+        <p>Send a photo or a voice note on WhatsApp and we match it to the right service.</p>
+        <a className="btn" href={waLink('Hello, I am not sure which service I need. My car is ')} target="_blank" rel="noreferrer">Ask on WhatsApp</a>
+      </div>
       <p className="menu-all"><Link to="/services">See all services</Link></p>
     </div>
   );
@@ -30,6 +39,12 @@ function BrandsPanel() {
           </ul>
         </div>
       ))}
+      <div className="menu-promo">
+        <p className="menu-promo-eyebrow">{brands.length} brands, one workshop</p>
+        <h2>Can&rsquo;t find your make?</h2>
+        <p>Japanese, Korean, German, American, British, European and Chinese cars, hybrid and electric included.</p>
+        <a className="btn" href={waLink('Hello, I want to ask about my car. The brand is ')} target="_blank" rel="noreferrer">Ask on WhatsApp</a>
+      </div>
     </div>
   );
 }

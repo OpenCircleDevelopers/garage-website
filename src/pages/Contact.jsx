@@ -1,8 +1,15 @@
 import { useEffect, useState } from 'react';
-import { dayNames, hoursText, site, telLink, waLink } from '../data/site.js';
+import { dayNames, hoursText, mapLink, site, telLink, waLink } from '../data/site.js';
 import Areas from '../components/Areas.jsx';
 import Enquiry from '../components/Enquiry.jsx';
-import { Faq, PageHead, Section, Seo } from '../components/ui.jsx';
+import { Faq, PageHead, Picture, Section, Seo } from '../components/ui.jsx';
+
+const methods = [
+  { label: 'WhatsApp', detail: 'Usually the fastest way to reach us', href: waLink(), external: true },
+  { label: 'Call', detail: site.phone, href: telLink },
+  { label: 'Visit the workshop', detail: site.address, href: mapLink, external: true },
+  { label: 'Enquiry form', detail: 'Tell us about the car in writing', href: '#enquiry' },
+];
 
 function garageNow() {
   const parts = new Intl.DateTimeFormat('en-US', { timeZone: site.timeZone, weekday: 'long', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
@@ -31,9 +38,18 @@ export default function Contact() {
   return (
     <>
       <Seo title="Contact" description={`Call, message or visit ${site.name} in ${site.area}, ${site.city}.`} />
-      <PageHead title="Contact" intro="Call, message, or drive in during opening hours.">
+      <PageHead title="Contact" intro="Call, message, or drive in during opening hours."
+        media={<Picture ratio="4 / 3" caption="Workshop reception" />}>
         <p className="from">{now ? (now.open ? `Open now, ${hoursText(now.day)} today` : 'Closed now. Send a message and we reply when we open.') : `Monday to Saturday, ${hoursText(1)}`}</p>
       </PageHead>
+      <Section title="How to contact us">
+        <div className="service-cards">{methods.map((m) => (
+          <a key={m.label} className="service-card" href={m.href} target={m.external ? '_blank' : undefined} rel={m.external ? 'noreferrer' : undefined}>
+            <h3>{m.label}</h3>
+            <p>{m.detail}</p>
+          </a>
+        ))}</div>
+      </Section>
       <Enquiry />
       <Section title="Opening hours">
         <div className="table-wrap narrow"><table><tbody>{[1, 2, 3, 4, 5, 6, 0].map((d) => (

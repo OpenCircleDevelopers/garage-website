@@ -24,6 +24,27 @@ export const carParts = [
   { id: 'tyres', name: 'Tyres', x: 510, y: 186, checks: ['Tread and age', 'Pressure', 'Wear pattern'], service: 'tyres' },
 ];
 
+// Parts that wear faster in a hot, dusty climate. Shape matches Faults: [name, text, service slug].
+export const heatWear = [
+  ['Engine oil and coolant', 'Heat breaks oil down faster and pushes cooling systems harder in traffic.', 'car-service'],
+  ['Air conditioning', 'The compressor and condenser work hardest exactly when it is hottest outside.', 'car-ac-repair'],
+  ['Brakes', 'Hot roads and heavy traffic braking wear pads faster than in cooler climates.', 'brake-repair'],
+  ['Battery', 'High under-bonnet temperatures shorten battery life more than cold ever does.', 'car-battery-replacement'],
+  ['Tyres', 'Hot tarmac raises pressure and speeds up tread wear, especially on older tyres.', 'tyres'],
+];
+
+export const partOptions = [
+  ['Genuine parts', 'From the brand that made the car. The highest cost, with an exact fit.'],
+  ['Quality aftermarket', 'From an established parts maker. Usually lower cost, with its own warranty.'],
+  ['Your choice, in writing', 'Where both exist we price them side by side, and the choice is yours before we fit anything.'],
+];
+
+export const promise = [
+  ['Price in writing', 'Every job gets a written price before we start. Nothing is fitted without your yes.'],
+  ['You approve every extra', 'If we find something else once the car is open, we stop, show you, and write a new price.'],
+  ['Old parts shown on request', 'Ask to see the parts we replace. You choose between genuine and quality aftermarket parts where both exist.'],
+];
+
 export const steps = [
   ['Tell us what you noticed', 'Send the make, model, year and what the car is doing.'],
   ['We inspect the car', 'A road test, measurements and a fault scan where needed.'],
@@ -44,6 +65,22 @@ export const electricSchedule = [
   ['20,000 km', 'Cabin filter, alignment, AC check'],
   ['40,000 km', 'Brake fluid, suspension joints'],
   ['60,000 km', 'Coolant check, charge port and cable inspection'],
+];
+
+// Generic enough to use for a brand or a model.
+export const usedCarChecklist = [
+  'Service history that matches the mileage',
+  'Fault codes, including any that were recently cleared',
+  'Accident repair, uneven panel gaps and fresh paint',
+  'Leaks, tyre age and suspension wear on a lift',
+];
+
+// "Us" is what the site already states elsewhere. "Often"/"Usually"/"Varies" for the dealer column, since we cannot speak for a named dealer.
+export const dealerComparison = [
+  ['Appointment', 'Not usually needed', 'Often required'],
+  ['Price before work starts', 'Written price, every job', 'Varies by dealer'],
+  ['Parts', 'Genuine or aftermarket, your choice', 'Usually genuine only'],
+  ['Who you speak to', 'The technician working on your car', 'Varies by dealer'],
 ];
 
 const commonFaults = [
