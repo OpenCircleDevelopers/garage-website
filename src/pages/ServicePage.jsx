@@ -1,5 +1,6 @@
 // Shared by all 226 service pages.
-import { serviceBySlug } from '../data/services.js';
+import { serviceBySlug, toTiles } from '../data/services.js';
+import { categoryImage } from '../data/images.js';
 import { groupForCategory } from '../data/estimator.js';
 import { overrides, partOptions, serviceFaqs, symptoms } from '../data/content.js';
 import { aed, lower } from '../lib/text.js';
@@ -9,7 +10,7 @@ import Estimator from '../components/Estimator.jsx';
 import SymptomFinder from '../components/SymptomFinder.jsx';
 import Areas from '../components/Areas.jsx';
 import Enquiry from '../components/Enquiry.jsx';
-import { Faq, Faults, LinkList, PageHead, Picture, PriceTable, PromiseBlock, Section, ServiceCard, Seo, Steps } from '../components/ui.jsx';
+import { Faq, Faults, LinkList, PageHead, Picture, PriceTable, PromiseBlock, Section, ServiceTiles, Seo, Steps } from '../components/ui.jsx';
 
 export default function ServicePage({ service }) {
   const { category } = service;
@@ -25,12 +26,11 @@ export default function ServicePage({ service }) {
       <Seo title={`${service.name} in ${site.city}`} description={intro} />
       <PageHead title={service.name} intro={intro} waText={`Hello, I need help with ${lower(service.name)}. My car is `}
         crumbs={[['Services', '/services'], ...(service.isCategory ? [] : [[category.name, category.path]])]}
-        media={<Picture ratio="4 / 3" caption={`${service.name} at our workshop`} />}>
-        {service.isCategory && <p className="from">{service.from ? `From ${aed(service.from)}` : 'Price on request'}</p>}
-      </PageHead>
+        eyebrow={service.isCategory ? `${category.subs.length} jobs in this group` : category.name} image={categoryImage(category.slug)}
+        price={service.isCategory ? (service.from ? `From ${aed(service.from)}` : 'Price on request') : undefined} />
       <Section title="Estimate the cost"><Estimator group={group} /></Section>
       <Section title={service.isCategory ? `${service.name}: individual jobs` : `Other jobs in ${lower(category.name)}`} tone="tint">
-        <div className="service-cards">{related.map((s) => <ServiceCard key={s.slug} item={s} />)}</div>
+        <ServiceTiles items={toTiles(related)} plain />
       </Section>
       {service.isCategory && <Section title="What is your car doing?"><SymptomFinder /></Section>}
       {matched.length > 0 && (
@@ -38,18 +38,12 @@ export default function ServicePage({ service }) {
           <Faults items={matched.map((s) => [s.name, s.cause, s.links[0]])} />
         </Section>
       )}
-      <Section title="At our workshop" tone="tint">
-        <div className="media-grid">
-          <Picture ratio="4 / 3" caption="Inspection before any price" />
-          <Picture ratio="4 / 3" caption="Written price, parts and labour listed" />
-        </div>
-      </Section>
-      <Section title="How it works"><Steps /></Section>
+      <Section title="How it works" tone="dark"><Steps /></Section>
       <Section title="Guide prices" tone="tint"><PriceTable group={group} /></Section>
-      <Section title="Genuine or aftermarket parts?"><PromiseBlock items={partOptions} /></Section>
+      <Section title="Genuine or aftermarket parts?"><div className="split split-rev"><Picture src={categoryImage(category.slug)} /><PromiseBlock items={partOptions} /></div></Section>
       <Section title="Popular brands" tone="tint"><LinkList items={brands.filter((b) => b.services.length).slice(0, 24)} /></Section>
       <Section title="Common questions"><Faq items={custom.faqs || serviceFaqs(service.name)} /></Section>
-      <Areas />
+      <Areas tone="tint" />
       <Enquiry service={category.name} />
     </>
   );

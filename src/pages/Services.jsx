@@ -5,7 +5,8 @@ import { generalFaqs } from '../data/content.js';
 import { aed } from '../lib/text.js';
 import Areas from '../components/Areas.jsx';
 import Enquiry from '../components/Enquiry.jsx';
-import { Faq, PageHead, Picture, PriceTable, Section, Seo } from '../components/ui.jsx';
+import { image } from '../data/images.js';
+import { Faq, PageHead, PriceTable, Section, Seo } from '../components/ui.jsx';
 
 export default function Services() {
   const [query, setQuery] = useState('');
@@ -17,7 +18,7 @@ export default function Services() {
     <>
       <Seo title="Car repair services" description={`${services.length} car services in ${categories.length} groups, from oil changes to engine repair.`} />
       <PageHead title="Services" intro={`${categories.length} groups and ${services.length - categories.length} individual jobs. Search for a part or a problem.`}
-        media={<Picture ratio="4 / 3" caption="Services counter and workshop entrance" />} />
+        image={image('services')} />
       <Section tone="tint">
         <label className="search">Search services<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Brake pads" /></label>
         <p role="status" className="status">{q && (shown.length ? `Matches in ${shown.length} of ${categories.length} groups` : `No service matches "${query}". Try a shorter word, or describe the problem in the form below.`)}</p>
@@ -29,8 +30,8 @@ export default function Services() {
           </div>
         ))}</div>
       </Section>
-      <Section title="Guide prices" tone="tint"><PriceTable /></Section>
-      <Section title="Common questions"><Faq items={generalFaqs} /></Section>
+      <Section title="Guide prices"><PriceTable /></Section>
+      <Section title="Common questions" tone="tint"><Faq items={generalFaqs} /></Section>
       <Areas />
       <Enquiry />
     </>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { postCategories, posts } from '../data/posts.js';
-import { PageHead, Picture, PostCard, Section, Seo } from '../components/ui.jsx';
+import { image } from '../data/images.js';
+import { PageHead, PostCard, Section, Seo } from '../components/ui.jsx';
 
 export default function Blog() {
   const [query, setQuery] = useState('');
@@ -10,7 +11,7 @@ export default function Blog() {
     <>
       <Seo title="Car care guides" description="Guides to running costs, warning signs and car care." />
       <PageHead title="Guides" intro="Running costs, warning signs and everyday car care." waText={null}
-        media={<Picture ratio="4 / 3" caption="Technician writing up a job" />} />
+        image={image('blog')} />
       <Section>
         <label className="search">Search guides<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Brake" /></label>
         <div className="tabs" role="group" aria-label="Filter by topic">{['All', ...postCategories].map((c) => <button type="button" key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}</div>

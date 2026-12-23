@@ -36,12 +36,14 @@ Vite 8 + React 19 + React Router 7, plain JS (JSX), one CSS file. 1,463 addresse
 - `brands.js` — 114 brands in 6 groups, models, services per brand
 - `estimator.js` — car types, job groups, sample prices
 - `content.js` — symptoms, car points, steps, faults, schedules, FAQs, `overrides` for text on one exact page
+- `images.js` — which picture each page, category, brand and article uses
+- `layouts.js` — order of sections on brand pages, by brand group or for one brand
 - `posts.js` — 66 articles
 - `textPages.js` — About, pricing, warranty and legal pages
 
 ## Shared components (`src/components`)
 
-Layout, Header, Footer, CookieNotice, CarMap, Estimator, SymptomFinder, Areas, Enquiry, `ui.jsx` (Seo, Section, PageHead, Actions, LinkList, Faq, Steps, Faults, Schedule, PriceTable).
+Layout, Header, Footer, CookieNotice, CarMap, BrandStrip, Estimator, SymptomFinder, Areas, Enquiry, `ui.jsx` (Seo, Section, PageHead, Picture, Actions, LinkList, ServiceCard, ServiceTiles, PostCard, Checklist, PricingTabs, PromiseBlock, Faq, Steps, Faults, Schedule, PriceTable).
 
 ## Other files
 
@@ -52,7 +54,9 @@ Layout, Header, Footer, CookieNotice, CarMap, Estimator, SymptomFinder, Areas, E
 
 ## Current design
 
-Light theme: workshop green (`--floor #1d5a45`), bay-line yellow (`--line #f3c62f`), near-white background, Barlow / Barlow Condensed fonts (self-hosted via `@fontsource`). All tokens are CSS variables at the top of `src/styles.css`.
+Dark and orange workshop theme: near-black (`--floor`), orange (`--line`), white and light grey sections, Barlow / Barlow Condensed fonts (self-hosted via `@fontsource`). All tokens are CSS variables at the top of `src/styles.css`. Every page opens with a full-width picture header (`PageHead`, or `.hero` on Home). On phones the picture sits above the words.
+
+Pictures in `public/images` are original drawings. To use a real photo, add the file there and change its name in `src/data/images.js`.
 
 ## Goal
 

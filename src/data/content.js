@@ -15,13 +15,13 @@ export const symptoms = [
 
 // Points on the car drawing: x and y are positions in the drawing.
 export const carParts = [
-  { id: 'engine', name: 'Engine and oil', x: 150, y: 118, checks: ['Oil level and leaks', 'Belts and hoses', 'Stored fault codes'], service: 'engine-repair' },
-  { id: 'cooling', name: 'Cooling', x: 82, y: 142, checks: ['Coolant level', 'Radiator and fan', 'Water pump'], service: 'cooling-system-repair' },
-  { id: 'ac', name: 'Air conditioning', x: 296, y: 78, checks: ['Air temperature at the vents', 'Gas pressure', 'Cabin filter'], service: 'car-ac-repair' },
-  { id: 'brakes', name: 'Brakes', x: 176, y: 186, checks: ['Pad and disc thickness', 'Brake fluid', 'Handbrake'], service: 'brake-repair' },
-  { id: 'suspension', name: 'Suspension', x: 510, y: 142, checks: ['Shock absorbers', 'Bushes and joints', 'Steering play'], service: 'suspension-repair' },
-  { id: 'electrical', name: 'Battery', x: 214, y: 122, checks: ['Battery health', 'Charging rate', 'Lights'], service: 'car-electrical-repair' },
-  { id: 'tyres', name: 'Tyres', x: 510, y: 186, checks: ['Tread and age', 'Pressure', 'Wear pattern'], service: 'tyres' },
+  { id: 'engine', name: 'Engine and oil', x: 170, y: 142, checks: ['Oil level and leaks', 'Belts and hoses', 'Stored fault codes'], service: 'engine-repair' },
+  { id: 'cooling', name: 'Cooling', x: 62, y: 194, checks: ['Coolant level', 'Radiator and fan', 'Water pump'], service: 'cooling-system-repair' },
+  { id: 'ac', name: 'Air conditioning', x: 385, y: 104, checks: ['Air temperature at the vents', 'Gas pressure', 'Cabin filter'], service: 'car-ac-repair' },
+  { id: 'brakes', name: 'Brakes', x: 200, y: 222, checks: ['Pad and disc thickness', 'Brake fluid', 'Handbrake'], service: 'brake-repair' },
+  { id: 'suspension', name: 'Suspension', x: 738, y: 148, checks: ['Shock absorbers', 'Bushes and joints', 'Steering play'], service: 'suspension-repair' },
+  { id: 'electrical', name: 'Battery', x: 262, y: 168, checks: ['Battery health', 'Charging rate', 'Lights'], service: 'car-electrical-repair' },
+  { id: 'tyres', name: 'Tyres', x: 738, y: 222, checks: ['Tread and age', 'Pressure', 'Wear pattern'], service: 'tyres' },
 ];
 
 // Parts that wear faster in a hot, dusty climate. Shape matches Faults: [name, text, service slug].

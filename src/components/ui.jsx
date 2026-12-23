@@ -5,6 +5,7 @@ import { site, telLink, waLink } from '../data/site.js';
 import { serviceBySlug } from '../data/services.js';
 import { carTypes, jobGroups, priceFor } from '../data/estimator.js';
 import { steps } from '../data/content.js';
+import { categoryImage, postImage } from '../data/images.js';
 import { aed } from '../lib/text.js';
 
 export const Seo = ({ title, description }) => (
@@ -25,22 +26,24 @@ export const Section = ({ eyebrow, title, intro, tone, id, children }) => (
   </section>
 );
 
-// crumbs: [['Services', '/services'], ...] without the current page. media: an optional Picture for a two-column head.
-export const PageHead = ({ title, intro, crumbs = [], waText, media, children }) => (
+const headChecks = ['Written price first', 'Work starts after you say yes', 'All makes and models'];
+
+// crumbs: [['Services', '/services'], ...] without the current page. image: a path from src/data/images.js.
+export const PageHead = ({ title, intro, crumbs = [], waText, image, eyebrow, price, children }) => (
   <div className="page-head">
-    <div className={media ? 'wrap page-head-grid' : 'wrap'}>
-      <div>
-        <nav aria-label="Breadcrumb"><ol className="crumbs">
-          <li><Link to="/">Home</Link></li>
-          {crumbs.map(([name, to]) => <li key={to}><Link to={to}>{name}</Link></li>)}
-          <li aria-current="page">{title}</li>
-        </ol></nav>
-        <h1>{title}</h1>
-        <p className="lead">{intro}</p>
-        {waText !== null && <Actions waText={waText} />}
-        {children}
-      </div>
-      {media}
+    {image && <img className="backdrop" src={image} alt="" width="1600" height="900" fetchPriority="high" />}
+    <div className="wrap">
+      <nav aria-label="Breadcrumb"><ol className="crumbs">
+        <li><Link to="/">Home</Link></li>
+        {crumbs.map(([name, to]) => <li key={to}><Link to={to}>{name}</Link></li>)}
+        <li aria-current="page">{title}</li>
+      </ol></nav>
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      <p className="lead">{intro}</p>
+      {price && <p className="from">{price}</p>}
+      {children}
+      {waText !== null && <><Actions waText={waText} /><ul className="chips">{headChecks.map((c) => <li key={c}>{c}</li>)}</ul></>}
     </div>
   </div>
 );
@@ -57,7 +60,14 @@ export const LinkList = ({ items }) => (
 );
 
 export const Faq = ({ items }) => (
-  <div className="faq">{items.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+  <div className="faq-grid">
+    <div className="faq">{items.map(([q, a]) => <details key={q} name="faq"><summary>{q}</summary><p>{a}</p></details>)}</div>
+    <aside className="help-card">
+      <h3>Question not here?</h3>
+      <p>Send the make, model and year with a photo or short video. We reply with the next step.</p>
+      <Actions />
+    </aside>
+  </div>
 );
 
 export const Steps = () => (
@@ -81,53 +91,58 @@ export const ComparisonTable = ({ rows, theirs = 'Main dealer' }) => (
 );
 
 export const Schedule = ({ rows }) => (
-  <div className="table-wrap"><table>
-    <thead><tr><th scope="col">At</th><th scope="col">What is due</th></tr></thead>
-    <tbody>{rows.map(([km, work]) => <tr key={km}><th scope="row">{km}</th><td>{work}</td></tr>)}</tbody>
-  </table></div>
+  <ol className="schedule">{rows.map(([km, work]) => <li key={km}><b>{km}</b><p>{work}</p></li>)}</ol>
 );
 
-// Fixed-size placeholder for a real photo or video still to come. ratio is a CSS aspect-ratio value.
-export const Picture = ({ ratio = '4 / 3', caption, className }) => (
-  <div className={className ? `pic ${className}` : 'pic'} style={{ aspectRatio: ratio }} role="img" aria-label={caption ? `Photo placeholder: ${caption}` : 'Photo placeholder'}>
-    <span>{caption || 'Photo placeholder'}</span>
-  </div>
+export const Picture = ({ src, className = '' }) => <img className={`pic ${className}`} src={src} alt="" width="1600" height="900" loading="lazy" />;
+
+export const Checklist = ({ items, image: src }) => (
+  <div className="split"><Picture src={src} /><ul className="checks">{items.map((c) => <li key={c}>{c}</li>)}</ul></div>
 );
 
 export const PostCard = ({ post }) => (
   <Link className="post-card" to={post.path}>
-    <span className="post-card-tag">{post.category}</span>
-    <h3>{post.title}</h3>
-    <span className="post-card-time">{post.minutes} minute read</span>
-    <span className="post-card-cta">Read the guide &rarr;</span>
+    <Picture src={postImage(post)} />
+    <span className="card-body">
+      <span className="post-card-tag">{post.category}</span>
+      <h3>{post.title}</h3>
+      <span className="post-card-time">{post.minutes} minute read</span>
+    </span>
   </Link>
 );
 
-// n: optional 1-based position, shown as a large "01" style badge.
-export const ServiceCard = ({ item, n }) => (
+// A picture card for a service category.
+export const ServiceCard = ({ item }) => (
   <Link className="service-card" to={item.path}>
-    {n != null && <span className="service-card-n">{String(n).padStart(2, '0')}</span>}
-    <h3>{item.name}</h3>
-    <p>{item.summary}</p>
-    <span className="service-card-price">{item.from ? `From ${aed(item.from)}` : 'On request'}</span>
+    <Picture src={categoryImage(item.slug)} />
+    <span className="card-body">
+      <h3>{item.name}</h3>
+      <p>{item.summary}</p>
+      <span className="service-card-price">{item.from ? `From ${aed(item.from)}` : 'On request'}</span>
+    </span>
   </Link>
+);
+
+// A compact list for longer sets. category: the slug that chooses the small picture. plain: no pictures.
+export const ServiceTiles = ({ items, plain }) => (
+  <ul className={plain ? 'tiles tiles-plain' : 'tiles'}>{items.map((s) => (
+    <li key={s.path}><Link to={s.path}>{!plain && <Picture src={categoryImage(s.category)} />}<span><b>{s.name}</b><small>{s.from ? `From ${aed(s.from)}` : 'On request'}</small></span></Link></li>
+  ))}</ul>
 );
 
 export const PromiseBlock = ({ items }) => (
-  <ol className="promise">{items.map(([t, d], i) => (
-    <li key={t}><b>{String(i + 1).padStart(2, '0')}</b><div><h3>{t}</h3><p>{d}</p></div></li>
-  ))}</ol>
+  <ul className="promise">{items.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
 );
 
 // Tabs over the job groups, each showing its own slice of the shared price table.
-export function PricingTabs() {
+export function PricingTabs({ type }) {
   const [group, setGroup] = useState(jobGroups[0].id);
   return (
     <div>
       <div className="tabs" role="group" aria-label="Pricing by job type">
         {jobGroups.map((g) => <button type="button" key={g.id} aria-pressed={group === g.id} onClick={() => setGroup(g.id)}>{g.name}</button>)}
       </div>
-      <PriceTable group={group} />
+      <PriceTable group={group} type={type} />
     </div>
   );
 }

@@ -4,8 +4,9 @@ import { useState } from 'react';
 import { site } from '../data/site.js';
 import { posts } from '../data/posts.js';
 import { serviceBySlug } from '../data/services.js';
+import { postImage } from '../data/images.js';
 import { generalFaqs } from '../data/content.js';
-import { Actions, Faq, PostCard, PriceTable, Section, Seo } from '../components/ui.jsx';
+import { Actions, Faq, PageHead, PostCard, PriceTable, Section, Seo } from '../components/ui.jsx';
 
 const checklist = ['Write down when it happens', 'Take a photo of any warning light', 'Check when the car was last serviced', 'Note the mileage'];
 const sample = [
@@ -23,10 +24,8 @@ export default function ArticlePage({ post }) {
   return (
     <>
       <Seo title={post.title} description={`${post.title}: a guide for drivers.`} />
+      <PageHead title={post.title} intro={`${post.minutes} minute read`} eyebrow={post.category} crumbs={[['Guides', '/blog']]} waText={null} image={postImage(post)} />
       <article className="wrap article">
-        <nav aria-label="Breadcrumb"><ol className="crumbs"><li><Link to="/">Home</Link></li><li><Link to="/blog">Guides</Link></li><li aria-current="page">{post.title}</li></ol></nav>
-        <h1>{post.title}</h1>
-        <p className="lead">{post.category}, {post.minutes} minute read</p>
         <nav className="toc" aria-label="On this page"><h2>On this page</h2><ul>{sections.map(([t]) => <li key={t}><a href={`#${id(t)}`}>{t}</a></li>)}</ul></nav>
         {sections.map(([t, body]) => <section key={t} id={id(t)}><h2>{t}</h2><p>{body}</p></section>)}
         {post.category === 'Running costs' && <section><h2>Guide prices</h2><PriceTable /></section>}

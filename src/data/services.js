@@ -37,6 +37,11 @@ export const services = categories.flatMap((c) => [
     slug, name: titleize(slug), summary: `Part of ${c.name.toLowerCase()}`, from: c.from, path: `/services/${slug}`, category: c, isCategory: false,
   })),
 ]);
+// Turns brand services into items for ServiceTiles.
+export const toTiles = (list) => list.map((s) => {
+  const general = serviceBySlug[s.service || s.slug];
+  return { name: s.name, path: s.path, from: general.from, category: general.category.slug };
+});
 export const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
 
 // Columns in the Services menu.

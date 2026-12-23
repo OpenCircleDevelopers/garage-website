@@ -1,7 +1,7 @@
 import { site } from './site.js';
 // One screen shows all six of these pages.
 export const textPages = [
-  { slug: 'about', title: 'About us', intro: `${site.name} is an independent car workshop in ${site.area}, ${site.city}.`, photo: true, sections: [
+  { slug: 'about', title: 'About us', intro: `${site.name} is an independent car workshop in ${site.area}, ${site.city}.`, sections: [
     ['What we do', 'We service and repair Japanese, Korean, German, American, European and Chinese cars.'],
     ['How we work', 'We inspect first, write the price down, and start after you approve it.'],
     ['Parts', 'You choose between genuine and quality aftermarket parts where both exist. Ask to see the old parts.']] },
